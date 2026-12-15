@@ -183,14 +183,20 @@ const CanvasSections = ({ activeSection }) => {
             <p className="text-lg mt-1 font-semibold">S.D Adarsh Vidyalaya</p>
           </div>
 
-          <div className="relative">
-             <div className="absolute -left-[54px] top-1.5 w-5 h-5 bg-te-orange rounded-full border-4 border-eink-bg animate-blink"></div>
-            <span className="font-mono text-base font-bold text-te-orange">[ CERTIFICATIONS ]</span>
-            <h4 className="font-mono text-xl font-bold mt-3">• Advanced Java Web Development (Aptech)</h4>
-            <h4 className="font-mono text-xl font-bold mt-2">• Complete Web Development (Aptech)</h4>
-            <h4 className="font-mono text-xl font-bold mt-2">• Python Basic (Aptech)</h4>
-          </div>
+        </div>
 
+        {/* Separate Certifications Block */}
+        <div className="mt-14">
+          <h3 className="border-b-4 border-eink-ink inline-block mb-6 font-mono text-2xl uppercase">Certifications</h3>
+          <div className="sketch-frame !p-6 flex flex-col gap-3">
+            <div className="flex items-center gap-2 mb-1">
+              <div className="w-2.5 h-2.5 bg-te-orange rounded-full animate-blink"></div>
+              <span className="font-mono text-sm font-bold text-te-orange tracking-widest">[ VERIFIED_CREDENTIALS ]</span>
+            </div>
+            <h4 className="font-mono text-xl font-bold">• Advanced Java Web Development (Aptech)</h4>
+            <h4 className="font-mono text-xl font-bold">• Complete Web Development (Aptech)</h4>
+            <h4 className="font-mono text-xl font-bold">• Python Basic (Aptech)</h4>
+          </div>
         </div>
       </section>
 
