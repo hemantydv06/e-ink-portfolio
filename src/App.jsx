@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import CanvasSections from './components/CanvasSections';
 import NokiaSidebar from './components/NokiaSidebar';
 import launchSound from './assets/launch.wav';
+import { Analytics } from '@vercel/analytics/react';
 
 const preloadedLaunch = new Audio(launchSound);
 preloadedLaunch.preload = 'auto';
@@ -209,6 +210,7 @@ const App = () => {
         </div>
       </div>
 
+      <Analytics />
     </div>
   );
 };
