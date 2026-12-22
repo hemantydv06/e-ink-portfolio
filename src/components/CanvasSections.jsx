@@ -2,8 +2,26 @@ import React, { useState, useEffect } from 'react';
 import NokiaSidebar from './NokiaSidebar';
 import clickSound from '../assets/click.wav';
 
-const preloadedType = new Audio(clickSound);
-preloadedType.preload = 'auto';
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let clickBuffer = null;
+
+fetch(clickSound)
+  .then((res) => res.arrayBuffer())
+  .then((data) => audioCtx.decodeAudioData(data))
+  .then((decoded) => { clickBuffer = decoded; })
+  .catch(() => {});
+
+const playType = (volume) => {
+  // Skip if the browser is still blocking audio, so sounds don't pile up
+  if (audioCtx.state !== 'running' || !clickBuffer) return;
+  const source = audioCtx.createBufferSource();
+  const gain = audioCtx.createGain();
+  source.buffer = clickBuffer;
+  gain.gain.value = volume;
+  source.connect(gain);
+  gain.connect(audioCtx.destination);
+  source.start();
+};
 
 const TypewriterIntro = () => {
   const [text, setText] = useState('');
@@ -16,20 +34,14 @@ const TypewriterIntro = () => {
     const typingInterval = setInterval(() => {
       if (i < fullText.length) {
         setText(fullText.slice(0, i + 1));
-        if (fullText[i] !== ' ') {
-          const typeClone = preloadedType.cloneNode();
-          typeClone.volume = 0.2;
-          typeClone.play().catch(() => {});
-        }
+        if (fullText[i] !== ' ') playType(0.2);
         i++;
       } else {
         clearInterval(typingInterval);
         setIsTyping(false);
         setTimeout(() => {
           setShowDot(true);
-          const dotClone = preloadedType.cloneNode();
-          dotClone.volume = 0.6;
-          dotClone.play().catch(() => {});
+          playType(0.6);
         }, 500);
       }
     }, 150);
@@ -93,7 +105,7 @@ const CanvasSections = ({ activeSection }) => {
       <section id="about-sys" className="scroll-section relative" data-screen="SYS_INFO">
         <TypewriterIntro />
         
-        <p className="font-mono font-semibold opacity-85 text-base mt-3">ID // 2K24CSUN01285 | CSE.AI_YEAR_2</p>
+        <p className="font-mono font-semibold opacity-85 text-base mt-3">ID // 2K24CSUN0XXXX | CSE.AIML</p>
         
         <NokiaSidebar activeSection={activeSection} isDesktop={false} />
 
@@ -173,7 +185,7 @@ const CanvasSections = ({ activeSection }) => {
             <span className="font-mono text-base font-bold opacity-80">[ 2024 - 2028 ]</span>
             <h4 className="font-mono text-2xl font-bold mt-2">B.Tech — CSE (Artificial Intelligence)</h4>
             <p className="text-lg mt-1 font-semibold">Manav Rachna University, Faridabad</p>
-            <p className="font-mono text-sm mt-2 font-bold bg-white border border-eink-ink inline-block px-2 py-1">FIRST YEAR CGPA: 7.5</p>
+            <p className="font-mono text-sm mt-2 font-bold bg-white border border-eink-ink inline-block px-2 py-1">CGPA: ---</p>
           </div>
 
           <div className="relative">
