@@ -2,8 +2,14 @@ import React, { useState, useRef, useEffect } from 'react';
 import clickSound from '../assets/click.wav';
 import radioSound from '../assets/radio.mp3';
 
-const preloadedClick = new Audio(clickSound);
-preloadedClick.preload = 'auto';
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let clickBuffer = null;
+
+fetch(clickSound)
+  .then((res) => res.arrayBuffer())
+  .then((data) => audioCtx.decodeAudioData(data))
+  .then((decoded) => { clickBuffer = decoded; })
+  .catch(() => {});
 
 const NokiaSidebar = ({ activeSection, isDesktop }) => {
   const radioRef = useRef(new Audio(radioSound));
@@ -26,8 +32,12 @@ const NokiaSidebar = ({ activeSection, isDesktop }) => {
   ];
 
   const triggerClickSound = () => {
-    const clickClone = preloadedClick.cloneNode();
-    clickClone.play().catch(() => {});
+    if (audioCtx.state !== 'running') audioCtx.resume();
+    if (!clickBuffer) return;
+    const source = audioCtx.createBufferSource();
+    source.buffer = clickBuffer;
+    source.connect(audioCtx.destination);
+    source.start();
   };
 
   const handleNavClick = (e, targetId) => {
